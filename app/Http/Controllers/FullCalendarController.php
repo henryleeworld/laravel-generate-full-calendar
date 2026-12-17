@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use DateTime;
 use Illuminate\Support\Carbon;
-use Iwan\LaravelCalendar\Calendar;
+use Mralston\LaravelFullcalendar\Facades\Calendar;
 
 class FullCalendarController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
         $events = [];
@@ -20,8 +23,7 @@ class FullCalendarController extends Controller
 	        0 //optionally, you can specify an event ID
         );
 
-        $calendar = new Calendar();
-        $calendar->addEvents($events)
+        $calendar = Calendar::addEvents($events)
         ->setOptions([
             'locale' => str_replace('_', '-', strtolower(app()->getLocale())),
             'timeZone' => config('app.timezone'),
